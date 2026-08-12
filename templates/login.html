@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Excel Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full max-w-sm space-y-6">
+        <div class="text-center space-y-1">
+            <h2 class="text-xl font-bold text-blue-400">Excel Analytics Pro</h2>
+            <p class="text-xs text-slate-400">Sign in or register to access dashboard</p>
+        </div>
+
+        <div class="space-y-4">
+            <div>
+                <label class="text-xs text-slate-400 block mb-1">Username</label>
+                <input type="text" id="username" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+                <label class="text-xs text-slate-400 block mb-1">Password</label>
+                <input type="password" id="password" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+            </div>
+        </div>
+
+        <div class="flex space-x-3">
+            <button onclick="handleAuth('/login')" class="w-1/2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2 rounded-lg transition">Login</button>
+            <button onclick="handleAuth('/register')" class="w-1/2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold py-2 rounded-lg transition">Register</button>
+        </div>
+
+        <p id="auth-msg" class="text-center text-xs text-red-400"></p>
+    </div>
+
+    <script>
+        async function handleAuth(endpoint) {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const msg = document.getElementById("auth-msg");
+
+            if (!username || !password) {
+                msg.innerText = "Please fill in all fields.";
+                return;
+            }
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.status === "success") {
+                    if (endpoint === '/login') {
+                        window.location.href = "/";
+                    } else {
+                        msg.className = "text-center text-xs text-green-400";
+                        msg.innerText = "Registered successfully! You can now log in.";
+                    }
+                } else {
+                    msg.className = "text-center text-xs text-red-400";
+                    msg.innerText = data.message || "Authentication failed.";
+                }
+            } catch (err) {
+                msg.innerText = "Error connecting to server.";
+            }
+        }
+    </script>
+</body>
+</html>
