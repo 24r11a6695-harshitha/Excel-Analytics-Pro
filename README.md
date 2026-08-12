@@ -1,9 +1,4 @@
-# Excel-Analytics-Pro
-Here is a clean, professional, and well-structured `README.md` tailored specifically for your GitHub repository.
-
----
-
-# 📊 Excel Analytics Dashboard Pro
+# 📊 Excel Analytics Pro
 
 A lightweight, full-stack web application built with **Flask**, **Pandas**, **Chart.js**, and **SQLite**. Upload any spreadsheet (`.xlsx`, `.xls`, or `.csv`) to instantly generate statistical summaries, dynamic visual charts, sortable table views, and maintain persistent user upload histories.
 
